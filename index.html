@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RGE Global ticket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111318;--gold:#d7ad45;--blue:#173b72;--red:#c83d42;--paper:#f5f6f8;--green:#18794e}
+*{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans','Inter',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--paper);color:var(--ink)}
+header{background:#101216;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:800;letter-spacing:1px}.brand span{color:var(--gold)}header small{color:#d7d7d7}
+.hero{padding:42px 6%;background:linear-gradient(120deg,#111318 0%,#173b72 68%,#c83d42 100%);color:white}.hero .domain-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.6px;color:var(--gold);margin-bottom:8px}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 10px}.hero p{margin:0;color:#ececec;max-width:650px;line-height:1.6}
+main{max-width:900px;margin:28px auto;padding:0 16px 40px}.card{background:white;border-radius:16px;padding:24px;box-shadow:0 8px 28px #151b2a12;margin-bottom:22px}
+h2{margin:0 0 18px;font-size:23px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}label{display:block;font-weight:700;font-size:14px;margin-bottom:7px}
+input,select{width:100%;padding:13px 12px;border:1px solid #d5d9e0;border-radius:9px;font-size:16px;background:white;font-family:inherit}input:focus,select:focus{outline:2px solid #d7ad4577;border-color:var(--gold)}.full{grid-column:1/-1}
+.stepbar{display:flex;gap:9px;margin:0 0 22px}.step{flex:1;padding:10px;border-radius:9px;background:#edf0f4;color:#657080;text-align:center;font-weight:700;font-size:13px}.step.active{background:#f7f0dc;color:#5d4611;border:1px solid #e7d49c}
+.event-info{background:#f3f6fb;padding:13px;border-radius:10px;margin:0 0 18px;color:#34415a;line-height:1.5}
+.event-banner{width:100%;max-height:280px;object-fit:cover;border-radius:12px;display:block;margin:0 0 12px}
+.event-finder{max-width:900px;margin:24px auto;padding:0 16px}.event-finder label{display:block;font-weight:700;margin:0 0 8px}.search-results{background:#fff;border:1px solid #d5d9e0;border-radius:10px;margin-top:8px;overflow:hidden}.search-result{display:block;width:100%;text-align:left;background:#fff;border-radius:0;border-bottom:1px solid #edf0f4;padding:13px 15px;color:#17191e}.search-result:last-child{border-bottom:0}.search-result:hover{background:#f7f4ec}.search-results .note{padding:12px 15px;margin:0}
+.sponsors{padding:22px 6%;text-align:center;background:#fff}.sponsors strong{display:block;color:#737985;font-size:12px;letter-spacing:1.5px;margin-bottom:12px}
+.sponsor-list{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}.sponsor{padding:9px 18px;border:1px solid #e1e4e9;border-radius:30px;font-weight:800;color:#333}
+.policy{margin:16px auto;max-width:1100px;padding:12px 16px;background:#fff4e8;border:1px solid #f0d2ac;border-radius:10px;color:#704a20;font-size:13px;line-height:1.5}
+.summary{background:#f7f4ec;border:1px solid #eadcb9;border-radius:12px;padding:16px;margin:8px 0 18px}.summaryrow{display:flex;justify-content:space-between;gap:12px;margin:8px 0}.total{font-size:20px;font-weight:800;border-top:1px solid #dfd5c0;padding-top:12px;margin-top:12px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.method{border:1px solid #d5d9e0;border-radius:10px;padding:14px;display:flex;gap:10px;align-items:flex-start;font-weight:700}.method input{width:auto;margin-top:3px}.recommended{border:2px solid #2d8a61;background:#f2fbf6}.badge{display:inline-block;background:#dff3e8;color:#17633f;border-radius:20px;padding:4px 8px;font-size:11px;margin-left:6px}
+.note{font-size:12px;color:#626873;line-height:1.55}.actions{display:flex;gap:10px;margin-top:16px}button{padding:15px;border:0;border-radius:10px;background:var(--gold);color:#171717;font-weight:800;font-size:16px;cursor:pointer;flex:1;font-family:inherit}button.secondary{background:#e9edf4;color:#202633}button:disabled{opacity:.55;cursor:not-allowed}
+.crypto-box{display:none;background:#f7f4ec;border:1px solid #eadcb9;border-radius:12px;padding:16px;margin:14px 0}.crypto-address{word-break:break-all;font-family:monospace;background:#fff;padding:12px;border-radius:8px}.crypto-box button{margin-top:8px;width:100%}.status{display:none;margin-top:18px;padding:16px;border-radius:10px;background:#fff7df;border:1px solid #e8d18e;line-height:1.6}.warning{background:#fff4e8;border:1px solid #f0d2ac;border-radius:10px;padding:12px;margin:12px 0;color:#704a20;font-size:13px;line-height:1.5}.hidden{display:none!important}
+.admin-item{border:1px solid #e1e4e9;border-radius:10px;padding:14px;margin-bottom:10px;background:#fafbfc;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-item button{flex:0 0 auto;padding:9px 14px;font-size:13px}
+.link-btn{background:none;border:0;color:#737985;font-size:13px;padding:0;text-decoration:underline;cursor:pointer;flex:0 0 auto}
+footer{text-align:center;padding:20px;color:#737985;font-size:13px}@media(max-width:620px){.grid,.methods{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:18px}.actions{flex-direction:column}}
+</style></head>
+<body>
+<header><div class="brand"><span>RGE</span> GLOBAL TICKETS</div><small>Events • Tickets • Experiences</small></header>
+<section class="hero"><span class="domain-tag">RGE Global ticket.com</span><h1>RGE Global ticket</h1><p>Discover an event, choose your tickets and complete your booking in a few simple steps.</p></section>
+<section class="sponsors"><strong>OUR SPONSORS & PARTNERS</strong><div class="sponsor-list"><span class="sponsor">BET</span><span class="sponsor">Spotify</span></div></section>
+<section class="event-finder"><label for="eventSearch">Find an event</label><input id="eventSearch" type="search" placeholder="Search events by name, date or location…" autocomplete="off"><div id="eventSearchResults" class="search-results" role="listbox" aria-label="Event search results"><p class="note">Start typing to find an event.</p></div></section>
+<div class="policy"><strong>Refund policy:</strong> Funds are not refundable within 48 hours of the event.</div>
+<main>
+<section class="card">
+<div class="stepbar"><div class="step active" id="stepOneLabel">1. Your details</div><div class="step" id="stepTwoLabel">2. Order & payment</div><div class="step" id="stepThreeLabel">3. Payment</div></div>
+<form id="bookingForm" novalidate>
+
+<section id="detailsPage">
+<h2>Create your booking details</h2><div id="eventInfo" class="event-info">Choose an event to view its details and ticket prices.</div>
+<div class="grid">
+<div class="field full"><label for="event">1. Select event</label><select id="event" required><option value="">Choose an event</option></select></div>
+<div class="field"><label for="ticket">2. Ticket type</label><select id="ticket" required><option value="">Choose ticket type</option></select><p class="note" id="ticketPriceHint">Select an event to see ticket prices.</p></div>
+<div class="field"><label for="quantity">3. Number of tickets</label><input id="quantity" type="number" min="1" max="20" value="1" required></div>
+<div class="field full"><label for="name">4. Full name</label><input id="name" autocomplete="name" placeholder="Enter your full name" maxlength="120" required></div>
+<div class="field"><label for="country">5. Country</label><select id="country" required><option value="" selected disabled>Select your country</option></select></div>
+<div class="field"><label for="phone">6. Phone number</label><input id="phone" type="tel" autocomplete="tel" placeholder="Select your country first" maxlength="30" required disabled></div>
+<div class="field full"><label for="email">7. Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required></div>
+</div>
+<div class="actions"><button type="button" id="nextToPayment">Next page</button></div>
+</section>
+<section id="orderPage" class="hidden">
+<h2>Review your order & choose payment</h2><div class="summary" id="orderSummary">
+<div class="summaryrow"><span>Event</span><strong id="sumEvent">—</strong></div><div class="summaryrow"><span>Ticket category</span><strong id="sumTicket">—</strong></div><div class="summaryrow"><span>Price per ticket</span><strong id="sumUnit">—</strong></div><div class="summaryrow"><span>Quantity</span><strong id="sumQty">—</strong></div><div class="summaryrow total"><span>Total amount</span><strong id="sumTotal">—</strong></div></div>
+<h2 style="font-size:19px;margin-top:22px">Select payment method</h2>
+<div class="methods"><label class="method recommended"><input type="radio" name="payment" value="USDT on TRON (TRC20)" checked><span>USDT on TRON (TRC20) <span class="badge">Available</span><br><span class="note">Send USDT using the TRON network.</span></span></label><label class="method"><input type="radio" name="payment" value="Bitcoin (BTC)"><span>Bitcoin (BTC)<br><span class="note">Send BTC using the Bitcoin network.</span></span></label><label class="method"><input type="radio" name="payment" value="Ethereum (ETH)"><span>Ethereum (ETH)<br><span class="note">Send ETH using the Ethereum mainnet.</span></span></label></div>
+<div class="warning"><strong>Why TRON?</strong> TRON is a widely used network for USDT transfers and often has relatively low network fees. It is not free: the sender may need TRX for network resources/fees. Always select the TRON (TRC20) network; using another network may cause loss of funds.</div>
+<p class="note">Your order total is shown in US dollars (USD). Confirm the exact cryptocurrency amount due before sending.</p>
+<div class="actions"><button type="button" class="secondary" id="backToDetails">Back</button><button type="button" id="proceedPayment">Proceed to payment</button></div>
+</section>
+
+<section id="paymentPage" class="hidden">
+<h2>Complete your crypto payment</h2>
+<div class="warning" style="margin-top:14px"><strong>Need to buy USDT?</strong> If you do not already have USDT, <a href="https://www.bybit.com/invite?ref=3ZQD2V9&amp;medium=referral&amp;utm_campaign=evergreen" target="_blank" rel="noopener noreferrer">you can visit Bybit using this referral link</a> to check whether its services are available in your country and buy USDT if eligible. Bybit referral rewards are subject to its programme terms and eligibility rules.</div>
+<div id="paymentEventBanner"></div>
+<div class="summary">
+<div class="summaryrow"><span>Booking total</span><strong id="payTotal">—</strong></div>
+<div class="summaryrow" id="cryptoDueRow" style="display:none"><span>Exact crypto due</span><strong id="payCryptoExact">—</strong></div>
+<div class="summaryrow"><span>Payment method</span><strong id="payMethodLabel">USDT · TRON (TRC20)</strong></div>
+<div class="summaryrow"><span>Booking reference</span><strong id="bookingRef">Created when proceeding to payment</strong></div>
+</div>
+<div class="crypto-box" id="cryptoPaymentBox" style="display:block"><strong id="walletHeading">Send USDT directly to RGE Global Tickets</strong><p class="note" id="walletNetwork">Network: <strong>TRON (TRC20)</strong> · Asset: <strong>USDT only</strong></p><div class="crypto-address" id="walletAddress">TUV6uFszCPJQqj8dQPNLUewmeqtvqnRsTm</div><button type="button" id="copyWallet">Copy wallet address</button></div>
+<div class="field" style="margin-top:16px"><label for="txid">Transaction ID (TXID)</label><input id="txid" maxlength="180" placeholder="Paste your TRON transaction ID" required><p class="note">After sending, paste the transaction ID here and submit your booking. Do not submit a screenshot in place of a transaction ID.</p></div>
+<div class="warning"><strong>Payment verification:</strong> Submitting a transaction ID records your payment for verification. Your order remains pending until confirmed on the blockchain.</div>
+<div class="actions"><button type="button" class="secondary" id="backToOrder">Back</button><button type="submit" id="submitBooking">Submit payment details</button></div>
+</section>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<section class="card hidden" id="adminSection">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+    <h2 style="margin:0">Admin Login</h2>
+    <button type="button" class="secondary" id="closeAdminBtn" style="flex:0 0 auto;padding:8px 14px;font-size:13px">Close</button>
+  </div>
+  <form id="adminLoginForm">
+    <div class="grid">
+      <div class="field"><label for="adminEmail">Admin Email</label><input id="adminEmail" type="email" placeholder="roceventsglobal@gmail.com" required></div>
+      <div class="field"><label for="adminPasskey">Admin Passkey</label><input id="adminPasskey" type="password" placeholder="Enter admin passkey" required></div>
+    </div>
+    <div class="actions"><button type="submit" id="adminLoginBtn">Sign in to Admin</button></div>
+    <p class="note" id="adminLoginMsg" style="color:#c83d42;margin-top:10px"></p>
+  </form>
+
+  <div id="adminDashboard" class="hidden">
+    <div class="event-info" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <strong>Signed in as Administrator</strong>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="secondary" id="adminRefreshBtn" style="flex:0 0 auto;padding:8px 14px;font-size:13px">Refresh</button>
+        <button type="button" class="secondary" id="adminLogoutBtn" style="flex:0 0 auto;padding:8px 14px;font-size:13px">Sign out</button>
+      </div>
+    </div>
+
+    <h3 style="font-size:17px;margin:18px 0 10px">Add New Event &amp; Ticket Prices (USD)</h3>
+    <div class="grid">
+      <div class="field full"><label for="evTitle">Event Title</label><input id="evTitle" placeholder="e.g. RGE Afro Live Concert"></div>
+      <div class="field"><label for="evDateTime">Date &amp; Time</label><input id="evDateTime" placeholder="e.g. Dec 20, 2026 · 8:00 PM WAT"></div>
+      <div class="field"><label for="evVenue">Venue / Location</label><input id="evVenue" placeholder="e.g. Eko Convention Centre, Lagos"></div>
+      <div class="field full"><label for="evDesc">Description (optional)</label><input id="evDesc" placeholder="Short event description"></div>
+      <div class="field full">
+        <label for="evImageFile">Event Picture (from Gallery)</label>
+        <input id="evImageFile" type="file" accept="image/*">
+        <p class="note" id="evImageStatus">Choose a picture from your gallery for this event.</p>
+        <img id="evImagePreview" class="event-banner hidden" alt="Selected event preview">
+      </div>
+      <div class="field"><label for="priceRegular">Regular ($)</label><input id="priceRegular" type="number" min="0" step="0.01" placeholder="50"></div>
+      <div class="field"><label for="priceVip">VIP ($)</label><input id="priceVip" type="number" min="0" step="0.01" placeholder="120"></div>
+      <div class="field"><label for="priceVvip">VVIP ($)</label><input id="priceVvip" type="number" min="0" step="0.01" placeholder="250"></div>
+      <div class="field"><label for="pricePremium">Premium ($)</label><input id="pricePremium" type="number" min="0" step="0.01" placeholder="180"></div>
+      <div class="field"><label for="priceGold">Gold ($)</label><input id="priceGold" type="number" min="0" step="0.01" placeholder="300"></div>
+      <div class="field"><label for="priceMembership">Membership ($)</label><input id="priceMembership" type="number" min="0" step="0.01" placeholder="500"></div>
+    </div>
+    <div class="actions"><button type="button" id="addEventBtn">Publish Event</button></div>
+    <p class="note" id="addEventMsg" style="margin-top:8px"></p>
+
+    <h3 style="font-size:17px;margin:20px 0 10px">Issued Tickets</h3>
+    <div id="adminEventsList"><p class="note">Loading tickets...</p></div>
+    <h3 style="font-size:17px;margin:20px 0 10px">Orders &amp; Payment Verification</h3>
+    <div id="adminOrdersList"><p class="note">Loading orders...</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Funds are not refundable within 48 hours of the event.<br>
+  © <span id="year"></span> RGE Global ticket. All rights reserved. · <button type="button" class="link-btn" id="openAdminBtn">Admin</button>
+</footer>
+<script>
+const EVENTS_KEY='rge_admin_events_preview_v1', BOOKINGS_KEY='rge_bookings_preview_v1';
+const $=id=>document.getElementById(id), eventSelect=$('event'), ticket=$('ticket'), quantity=$('quantity');
+let events=[], currentBooking=null, serverOrderId=null, adminCreds=null, selectedEventImage='';
+
+const countryField=$('country'), phoneField=$('phone');
+const countryData = [
+['Afghanistan','93'],['Albania','355'],['Algeria','213'],['Andorra','376'],['Angola','244'],['Antigua and Barbuda','1'],['Argentina','54'],['Armenia','374'],['Australia','61'],['Austria','43'],['Azerbaijan','994'],['Bahamas','1'],['Bahrain','973'],['Bangladesh','880'],['Barbados','1'],['Belarus','375'],['Belgium','32'],['Belize','501'],['Benin','229'],['Bhutan','975'],['Bolivia','591'],['Bosnia and Herzegovina','387'],['Botswana','267'],['Brazil','55'],['Brunei','673'],['Bulgaria','359'],['Burkina Faso','226'],['Burundi','257'],['Cambodia','855'],['Cameroon','237'],['Canada','1'],['Cape Verde','238'],['Central African Republic','236'],['Chad','235'],['Chile','56'],['China','86'],['Colombia','57'],['Comoros','269'],['Congo','242'],['Costa Rica','506'],['Croatia','385'],['Cuba','53'],['Cyprus','357'],['Czechia','420'],['Denmark','45'],['Djibouti','253'],['Dominica','1'],['Dominican Republic','1'],['Ecuador','593'],['Egypt','20'],['El Salvador','503'],['Equatorial Guinea','240'],['Eritrea','291'],['Estonia','372'],['Eswatini','268'],['Ethiopia','251'],['Fiji','679'],['Finland','358'],['France','33'],['Gabon','241'],['Gambia','220'],['Georgia','995'],['Germany','49'],['Ghana','233'],['Greece','30'],['Grenada','1'],['Guatemala','502'],['Guinea','224'],['Guinea-Bissau','245'],['Guyana','592'],['Haiti','509'],['Honduras','504'],['Hong Kong','852'],['Hungary','36'],['Iceland','354'],['India','91'],['Indonesia','62'],['Iran','98'],['Iraq','964'],['Ireland','353'],['Israel','972'],['Italy','39'],['Jamaica','1'],['Japan','81'],['Jordan','962'],['Kazakhstan','7'],['Kenya','254'],['Kiribati','686'],['Kuwait','965'],['Kyrgyzstan','996'],['Laos','856'],['Latvia','371'],['Lebanon','961'],['Lesotho','266'],['Liberia','231'],['Libya','218'],['Liechtenstein','423'],['Lithuania','370'],['Luxembourg','352'],['Macau','853'],['Madagascar','261'],['Malawi','265'],['Malaysia','60'],['Maldives','960'],['Mali','223'],['Malta','356'],['Marshall Islands','692'],['Mauritania','222'],['Mauritius','230'],['Mexico','52'],['Micronesia','691'],['Moldova','373'],['Monaco','377'],['Mongolia','976'],['Montenegro','382'],['Morocco','212'],['Mozambique','258'],['Myanmar','95'],['Namibia','264'],['Nauru','674'],['Nepal','977'],['Netherlands','31'],['New Zealand','64'],['Nicaragua','505'],['Niger','227'],['Nigeria','234'],['North Korea','850'],['North Macedonia','389'],['Norway','47'],['Oman','968'],['Pakistan','92'],['Palau','680'],['Palestine','970'],['Panama','507'],['Papua New Guinea','675'],['Paraguay','595'],['Peru','51'],['Philippines','63'],['Poland','48'],['Portugal','351'],['Puerto Rico','1'],['Qatar','974'],['Romania','40'],['Russia','7'],['Rwanda','250'],['Saint Kitts and Nevis','1'],['Saint Lucia','1'],['Saint Vincent and the Grenadines','1'],['Samoa','685'],['San Marino','378'],['Sao Tome and Principe','239'],['Saudi Arabia','966'],['Senegal','221'],['Serbia','381'],['Seychelles','248'],['Sierra Leone','232'],['Singapore','65'],['Slovakia','421'],['Slovenia','386'],['Solomon Islands','677'],['Somalia','252'],['South Africa','27'],['South Korea','82'],['South Sudan','211'],['Spain','34'],['Sri Lanka','94'],['Sudan','249'],['Suriname','597'],['Sweden','46'],['Switzerland','41'],['Syria','963'],['Taiwan','886'],['Tajikistan','992'],['Tanzania','255'],['Thailand','66'],['Timor-Leste','670'],['Togo','228'],['Tonga','676'],['Trinidad and Tobago','1'],['Tunisia','216'],['Turkey','90'],['Turkmenistan','993'],['Tuvalu','688'],['Uganda','256'],['Ukraine','380'],['United Arab Emirates','971'],['United Kingdom','44'],['United States','1'],['Uruguay','598'],['Uzbekistan','998'],['Vanuatu','678'],['Vatican City','39'],['Venezuela','58'],['Vietnam','84'],['Yemen','967'],['Zambia','260'],['Zimbabwe','263']
+];
+
+function populateCountries(){
+  countryField.innerHTML='<option value="" selected disabled>Select your country</option>';
+  countryData.sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,dial])=>{
+    const option=document.createElement('option'); option.value=name; option.dataset.dialCode=dial;
+    option.textContent=name+' (+'+dial+')'; countryField.appendChild(option);
+  });
+  countryField.value=''; phoneField.value=''; phoneField.disabled=true; phoneField.placeholder='Select your country first';
+}
+
+function updateTicketOptions(){
+  const previous=ticket.value, e=events[Number(eventSelect.value)];
+  ticket.innerHTML='<option value="">Choose ticket type</option>';
+  const types=['regular','vip','vvip','premium','gold','membership'];
+  let available=0;
+  if(e && e.prices){
+    types.forEach(key=>{
+      if(e.prices[key]!==undefined && Number.isFinite(Number(e.prices[key]))){
+        const label=key==='vip'||key==='vvip'?key.toUpperCase():key.charAt(0).toUpperCase()+key.slice(1);
+        const option=document.createElement('option');
+        option.value=key;
+        option.textContent=label+' — '+money(e.prices[key]);
+        ticket.appendChild(option);
+        available++;
+      }
+    });
+  }
+  $('ticketPriceHint').textContent=available?'Each ticket price is shown beside its ticket type.':'Select an event to see ticket prices.';
+  if(previous && [...ticket.options].some(o=>o.value===previous))ticket.value=previous;
+}
+
+countryField.addEventListener('change',()=>{
+  const opt=countryField.options[countryField.selectedIndex];
+  if(!countryField.value || !opt.dataset.dialCode){phoneField.value='';phoneField.disabled=true;phoneField.placeholder='Select your country first';return;}
+  phoneField.disabled=false;
+  phoneField.placeholder='Enter phone number';
+  phoneField.value='+'+opt.dataset.dialCode+' ';
+  phoneField.focus();
+});
+
+const money=n=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const WALLETS={
+  'USDT on TRON (TRC20)':{address:'TUV6uFszCPJQqj8dQPNLUewmeqtvqnRsTm',network:'TRON (TRC20)',asset:'USDT',currencyCode:'TRX',heading:'Send USDT directly to RGE Global Tickets'},
+  'Bitcoin (BTC)':{address:'1MWC5Sg2Dtj5EnPqFd5YaQ1CLEhQZLGJq',network:'Bitcoin mainnet',asset:'BTC',currencyCode:'BTC',heading:'Send Bitcoin directly to RGE Global Tickets'},
+  'Ethereum (ETH)':{address:'0x4f621bcf2887e4bbbd4bbf87894c9340d22a1200',network:'Ethereum mainnet',asset:'ETH',currencyCode:'ETH',heading:'Send Ethereum directly to RGE Global Tickets'}
+};
+let activeWallet=WALLETS['USDT on TRON (TRC20)'];
+
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function compressGalleryImage(file, maxWidth=900, quality=0.72){
+  return new Promise((resolve, reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error('Could not read the selected picture.'));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error('Unsupported image file.'));
+      img.onload=()=>{
+        let w=img.width, h=img.height;
+        if(w>maxWidth){h=Math.round((h*maxWidth)/w);w=maxWidth;}
+        const canvas=document.createElement('canvas');
+        canvas.width=w;canvas.height=h;
+        const ctx=canvas.getContext('2d');
+        ctx.drawImage(img,0,0,w,h);
+        resolve(canvas.toDataURL('image/jpeg',quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+$('evImageFile').addEventListener('change',async()=>{
+  const file=$('evImageFile').files?.[0];
+  const statusEl=$('evImageStatus');
+  const previewEl=$('evImagePreview');
+  if(!file){
+    selectedEventImage='';
+    previewEl.src='';
+    previewEl.classList.add('hidden');
+    statusEl.textContent='Choose a picture from your gallery for this event.';
+    return;
+  }
+  statusEl.textContent='Preparing picture...';
+  try{
+    selectedEventImage=await compressGalleryImage(file);
+    previewEl.src=selectedEventImage;
+    previewEl.classList.remove('hidden');
+    statusEl.textContent='Picture attached: '+file.name;
+  }catch(err){
+    selectedEventImage='';
+    previewEl.src='';
+    previewEl.classList.add('hidden');
+    statusEl.textContent=err.message;
+  }
+});
+
+function renderEventSearchResults(query=''){
+  const box=$('eventSearchResults');
+  if(!box)return;
+  const q=String(query||'').trim().toLowerCase();
+  if(!events.length){box.innerHTML='<p class="note">No events are published yet.</p>';return;}
+  if(!q){box.innerHTML='<p class="note">Type an event name, date or location to search.</p>';return;}
+  const matches=events.map((e,i)=>({e,i})).filter(({e})=>[e.name,e.date,e.location,e.description].some(v=>String(v||'').toLowerCase().includes(q))).slice(0,12);
+  if(!matches.length){box.innerHTML='<p class="note">No matching events found. Try another search.</p>';return;}
+  box.innerHTML=matches.map(({e,i})=>`<button type="button" class="search-result" role="option" data-event-index="${i}"><strong>${escapeHtml(e.name)}</strong><br><span class="note">${escapeHtml(e.date||'Date to be announced')} · ${escapeHtml(e.location||'Venue to be announced')}</span></button>`).join('');
+}
+
+function normalizeApiEvent(ev){
+  const prices={};
+  const categoryIds={};
+  if(Array.isArray(ev.categories)){
+    ev.categories.forEach(c=>{
+      const key=String(c.name||c.id||'').trim().toLowerCase();
+      if(key){
+        prices[key]=Number(c.price_usd??c.price??0);
+        categoryIds[key]=c.id||c.name;
+      }
+    });
+  }
+  let parsedPrices=ev.prices;
+  if(typeof parsedPrices==='string'){try{parsedPrices=JSON.parse(parsedPrices)}catch{parsedPrices={}}}
+  if(!parsedPrices && typeof ev.prices_json==='string'){try{parsedPrices=JSON.parse(ev.prices_json)}catch{parsedPrices={}}}
+  return {
+    id:ev.id,
+    name:ev.title||ev.name||'Live Event',
+    date:ev.event_date||ev.date||'',
+    location:ev.venue||ev.location||'',
+    description:ev.description||'',
+    image:ev.image||ev.banner_url||'',
+    prices:Object.keys(prices).length?prices:(parsedPrices||{}),
+    categoryIds
+  };
+}
+
+async function loadEvents(){
+  const prevVal=eventSelect.value;
+  let apiEvents=[];
+  try{
+    const res=await fetch('/api/orders');
+    if(res.ok){
+      const data=await res.json();
+      const apiList=data.events||(Array.isArray(data)?data:[]);
+      if(Array.isArray(apiList)&&apiList.length){
+        apiEvents=apiList.map(normalizeApiEvent);
+      }
+    }
+  }catch(e){}
+
+  let localEvents=[];
+  try{
+    const saved=JSON.parse(localStorage.getItem(EVENTS_KEY)||'[]');
+    localEvents=Array.isArray(saved)?saved.filter(e=>e&&String(e.name||'').trim()&&e.prices&&typeof e.prices==='object'):[];
+  }catch(err){localEvents=[];}
+
+  const seen=new Set();
+  events=[...apiEvents,...localEvents].filter(ev=>{
+    const k=String(ev.id||ev.name).toLowerCase();
+    if(seen.has(k))return false;
+    seen.add(k);return true;
+  });
+
+  renderEventSearchResults($('eventSearch')?.value||'');
+  eventSelect.innerHTML='<option value="">Choose an event</option>';
+  events.forEach((e,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=e.name+(e.date?' — '+e.date:'');eventSelect.appendChild(o)});
+  if(prevVal && events[Number(prevVal)])eventSelect.value=prevVal;
+  if(!events.length){eventSelect.innerHTML='<option value="">No events available yet</option>';$('eventInfo').textContent='There are currently no published events. Please check back soon.'}
+  $('nextToPayment').disabled=!events.length;
+  updateTicketOptions();
+  updateTotal();
+}
+
+function selectedOrder(){
+  const e=events[Number(eventSelect.value)],key=ticket.value,q=Math.max(1,Math.min(20,Number(quantity.value)||1));
+  const type=key?(key==='vip'||key==='vvip'?key.toUpperCase():key.charAt(0).toUpperCase()+key.slice(1)):'';
+  const categoryId=(e&&e.categoryIds&&e.categoryIds[key])?e.categoryIds[key]:type;
+  return e&&key&&Number.isFinite(Number(e.prices[key]))?{event:e,key,categoryId,type,q,unit:Number(e.prices[key]),total:Number(e.prices[key])*q}:null;
+}
+
+function updateTotal(){
+  const e=events[Number(eventSelect.value)];
+  if(e){
+    $('eventInfo').innerHTML=(e.image?`<img class="event-banner" src="${escapeHtml(e.image)}" alt="${escapeHtml(e.name)} banner" onerror="this.style.display='none'">`:'')+`<strong>${escapeHtml(e.name)}</strong><br>${escapeHtml([e.description,e.date,e.location].filter(Boolean).join(' • ')||'Event details coming soon.')}`;
+  }else $('eventInfo').textContent='Choose an event to view its details and ticket prices.';
+}
+
+$('eventSearch').addEventListener('input',()=>renderEventSearchResults($('eventSearch').value));
+$('eventSearchResults').addEventListener('click',ev=>{
+  const choice=ev.target.closest('[data-event-index]');
+  if(!choice)return;
+  eventSelect.value=choice.dataset.eventIndex;
+  eventSelect.dispatchEvent(new Event('change'));
+  $('eventSearch').value=events[Number(choice.dataset.eventIndex)]?.name||'';
+  renderEventSearchResults($('eventSearch').value);
+  $('bookingForm').scrollIntoView({behavior:'smooth',block:'start'});
+});
+eventSelect.addEventListener('change',()=>{updateTicketOptions();updateTotal()});
+[ticket,quantity].forEach(el=>el.addEventListener('input',updateTotal));
+
+function showPage(which){
+  ['detailsPage','orderPage','paymentPage'].forEach(id=>$(id).classList.toggle('hidden',id!==which));
+  ['stepOneLabel','stepTwoLabel','stepThreeLabel'].forEach((id,i)=>$(id).classList.toggle('active',i===({detailsPage:0,orderPage:1,paymentPage:2}[which])));
+  $('status').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function validateDetails(){
+  const ids=['event','ticket','quantity','name','country','phone','email'];
+  for(const id of ids){
+    const el=$(id);
+    if(!el.checkValidity()){el.reportValidity();el.focus();return false;}
+  }
+  return !!selectedOrder();
+}
+
+$('nextToPayment').addEventListener('click',()=>{
+  if(!validateDetails())return;
+  const o=selectedOrder();
+  $('sumEvent').textContent=o.event.name;
+  $('sumTicket').textContent=o.type;
+  $('sumUnit').textContent=money(o.unit);
+  $('sumQty').textContent=o.q;
+  $('sumTotal').textContent=money(o.total);
+  showPage('orderPage');
+});
+
+$('backToDetails').addEventListener('click',()=>showPage('detailsPage'));
+$('backToOrder').addEventListener('click',()=>showPage('orderPage'));
+
+$('proceedPayment').addEventListener('click',async()=>{
+  const o=selectedOrder();
+  if(!o){showPage('detailsPage');return;}
+  currentBooking=o;
+  serverOrderId=null;
+  const btn=$('proceedPayment');
+  btn.disabled=true;
+  btn.textContent='Preparing payment...';
+
+  const method=document.querySelector('input[name="payment"]:checked')?.value||'USDT on TRON (TRC20)';
+  activeWallet=WALLETS[method];
+  $('payTotal').textContent=money(o.total);
+  $('payMethodLabel').textContent=method;
+  $('walletHeading').textContent=activeWallet.heading;
+  $('walletNetwork').textContent='Network: '+activeWallet.network+' · Asset: '+activeWallet.asset;
+  $('walletAddress').textContent=activeWallet.address;
+  $('txid').placeholder='Paste your '+activeWallet.network+' transaction ID';
+  $('paymentEventBanner').innerHTML=o.event.image?`<img class="event-banner" src="${escapeHtml(o.event.image)}" alt="${escapeHtml(o.event.name)} banner">`:'';
+  $('cryptoDueRow').style.display='none';
+  $('bookingRef').textContent='Created after submission';
+
+  try{
+    const res=await fetch('/api/orders',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        buyer_name:$('name').value.trim(),
+        buyer_email:$('email').value.trim(),
+        buyer_phone:$('phone').value.trim(),
+        buyer_country:$('country').value,
+        event_id:o.event.id,
+        category_id:o.categoryId,
+        quantity:o.q,
+        currency:activeWallet.currencyCode
+      })
+    });
+    if(res.ok){
+      const data=await res.json();
+      const ord=data.order||data;
+      if(ord&&(ord.id||ord.order_id)){
+        serverOrderId=ord.id||ord.order_id;
+        $('bookingRef').textContent=serverOrderId;
+        if(ord.wallet_address)$('walletAddress').textContent=ord.wallet_address;
+        if(ord.crypto_amount){
+          $('cryptoDueRow').style.display='flex';
+          $('payCryptoExact').textContent=ord.crypto_amount+' '+(ord.currency||activeWallet.currencyCode);
+        }
+      }
+    }
+  }catch(e){}
+
+  btn.disabled=false;
+  btn.textContent='Proceed to payment';
+  showPage('paymentPage');
+});
+
+$('copyWallet').addEventListener('click',async()=>{
+  const addr=$('walletAddress').textContent;
+  try{await navigator.clipboard.writeText(addr);$('copyWallet').textContent='Address copied'}
+  catch{$('copyWallet').textContent='Please copy the address above'}
+});
+
+$('bookingForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(!currentBooking)return;
+  const txid=$('txid').value.trim();
+  if(txid.length<20){
+    $('txid').setCustomValidity('Enter a valid-looking transaction ID.');
+    $('txid').reportValidity();
+    $('txid').focus();
+    return;
+  }
+  $('txid').setCustomValidity('');
+
+  const submitBtn=$('submitBooking');
+  submitBtn.disabled=true;
+  submitBtn.textContent='Submitting...';
+
+  const ref=serverOrderId||('RGE-'+Date.now().toString().slice(-8));
+  const o=currentBooking;
+
+  if(serverOrderId){
+    try{
+      await fetch('/api/submit-tx',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({order_id:serverOrderId,tx_hash:txid})
+      });
+    }catch(e){}
+  }
+
+  const booking={
+    id:ref,
+    eventId:o.event.id,
+    eventName:o.event.name,
+    ticketType:o.type,
+    quantity:o.q,
+    unitPrice:o.unit,
+    total:o.total,
+    currency:'USD',
+    name:$('name').value.trim(),
+    country:$('country').selectedOptions[0]?.textContent||'',
+    phone:$('phone').value.trim(),
+    email:$('email').value.trim(),
+    paymentMethod:document.querySelector('input[name="payment"]:checked')?.value||'USDT on TRON (TRC20)',
+    txid,
+    walletAddress:$('walletAddress').textContent,
+    network:activeWallet.network,
+    asset:activeWallet.asset,
+    status:'PENDING_VERIFICATION',
+    createdAt:new Date().toISOString()
+  };
+
+  let bookings=[];
+  try{bookings=JSON.parse(localStorage.getItem(BOOKINGS_KEY)||'[]');if(!Array.isArray(bookings))bookings=[]}catch{}
+  bookings.unshift(booking);
+  localStorage.setItem(BOOKINGS_KEY,JSON.stringify(bookings));
+
+  $('bookingRef').textContent=ref;
+  $('status').style.display='block';
+  $('status').textContent=`Your payment details have been submitted. Booking reference: ${ref}. Order total: ${money(o.total)}. Status: PENDING_VERIFICATION. Save your booking reference to track approval.`;
+  $('status').scrollIntoView({behavior:'smooth',block:'center'});
+  submitBtn.textContent='Payment details submitted';
+});
+
+$('openAdminBtn').addEventListener('click',()=>{
+  $('adminSection').classList.remove('hidden');
+  $('adminSection').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('closeAdminBtn').addEventListener('click',()=>{
+  $('adminSection').classList.add('hidden');
+});
+
+function adminHeaders(){
+  return {
+    'Content-Type':'application/json',
+    'x-admin-email':adminCreds.email,
+    'x-admin-passkey':adminCreds.passkey
+  };
+}
+
+async function postAdmin(payload){
+  const res=await fetch('/api/admin',{
+    method:'POST',
+    headers:adminHeaders(),
+    body:JSON.stringify(payload)
+  });
+  const data=await res.json();
+  if(!res.ok||data.error)throw new Error(data.error||'Admin request failed.');
+  return data;
+}
+
+$('addEventBtn').addEventListener('click',async()=>{
+  const msg=$('addEventMsg');
+  const title=$('evTitle').value.trim();
+  const dateTime=$('evDateTime').value.trim();
+  const venue=$('evVenue').value.trim();
+  const desc=$('evDesc').value.trim();
+  if(!title||!dateTime||!venue){
+    msg.style.color='#c83d42';
+    msg.textContent='Please fill in Event Title, Date & Time, and Venue.';
+    return;
+  }
+  const prices={};
+  const map=[
+    ['regular','priceRegular'],
+    ['vip','priceVip'],
+    ['vvip','priceVvip'],
+    ['premium','pricePremium'],
+    ['gold','priceGold'],
+    ['membership','priceMembership']
+  ];
+  map.forEach(([k,id])=>{
+    const val=Number($(id).value);
+    if($(id).value!=='' && Number.isFinite(val) && val>=0)prices[k]=val;
+  });
+  if(!Object.keys(prices).length){
+    msg.style.color='#c83d42';
+    msg.textContent='Enter at least one ticket tier price.';
+    return;
+  }
+
+  const newEvent={
+    id:'EVT-'+Date.now().toString(36).toUpperCase(),
+    name:title,
+    date:dateTime,
+    location:venue,
+    description:desc,
+    image:selectedEventImage||'',
+    prices
+  };
+
+  const btn=$('addEventBtn');
+  btn.disabled=true;
+  btn.textContent='Publishing...';
+  msg.textContent='';
+
+  try{
+    if(adminCreds){
+      await postAdmin({
+        action:'ADD_EVENT',
+        event:newEvent
+      });
+    }
+  }catch(e){}
+
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(EVENTS_KEY)||'[]');if(!Array.isArray(saved))saved=[]}catch{saved=[]}
+  saved.unshift(newEvent);
+  localStorage.setItem(EVENTS_KEY,JSON.stringify(saved));
+
+  await loadEvents();
+  ['evTitle','evDateTime','evVenue','evDesc','priceRegular','priceVip','priceVvip','pricePremium','priceGold','priceMembership'].forEach(id=>$(id).value='');
+  $('evImageFile').value='';
+  selectedEventImage='';
+  $('evImagePreview').src='';
+  $('evImagePreview').classList.add('hidden');
+  $('evImageStatus').textContent='Choose a picture from your gallery for this event.';
+  msg.style.color='#18794e';
+  msg.textContent='Event published! It is now available in the booking dropdown and search.';
+  btn.disabled=false;
+  btn.textContent='Publish Event';
+});
+
+async function loadAdminDashboard(){
+  if(!adminCreds)return;
+  const evList=$('adminEventsList'), ordList=$('adminOrdersList');
+  evList.innerHTML='<p class="note">Loading tickets...</p>';
+  ordList.innerHTML='<p class="note">Loading orders...</p>';
+
+  const res=await fetch('/api/admin',{
+    method:'GET',
+    headers:{
+      'x-admin-email':adminCreds.email,
+      'x-admin-passkey':adminCreds.passkey
+    }
+  });
+  const data=await res.json();
+  if(!res.ok||data.error)throw new Error(data.error||'Unauthorized administrator access.');
+
+  const tix=data.tickets||[];
+  evList.innerHTML=tix.length?'':'<p class="note">No issued tickets yet.</p>';
+  tix.forEach(t=>{
+    const row=document.createElement('div');
+    row.className='admin-item';
+    row.innerHTML=`<div><strong>${escapeHtml(t.ticket_code)}</strong> — ${escapeHtml(t.order_reference)}<br><span class="note">${escapeHtml(t.event_title||'')} · ${escapeHtml(t.tier_name||'')} · ${Number(t.used)===1?'USED':'UNUSED'}</span></div>`;
+    evList.appendChild(row);
+  });
+
+  const ords=data.orders||[];
+  ordList.innerHTML=ords.length?'':'<p class="note">No orders recorded yet.</p>';
+  ords.forEach(ord=>{
+    const ref=ord.order_reference||ord.id;
+    const row=document.createElement('div');
+    row.className='admin-item';
+    row.innerHTML=`<div style="max-width:72%"><strong>${escapeHtml(ref)}</strong> — ${escapeHtml(ord.status)}<br>
+      <span class="note">${escapeHtml(ord.customer_email||ord.buyer_email||'')} · ${escapeHtml(ord.event_title||'')} (${escapeHtml(String(ord.quantity||1))})</span>
+      ${ord.tx_hash?`<br><span class="note" style="word-break:break-all">TXID: ${escapeHtml(ord.tx_hash)}</span>`:''}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${ord.status==='PENDING_VERIFICATION'?`<button type="button" data-act="APPROVE_PAYMENT">Approve</button><button type="button" class="secondary" data-act="REJECT_PAYMENT">Reject</button>`:''}
+        ${ord.status==='APPROVED'&&Number(ord.ticket_issued)!==1?`<button type="button" data-act="ISSUE_TICKETS">Issue Tickets</button>`:''}
+      </div>`;
+    row.querySelectorAll('button[data-act]').forEach(btn=>{
+      btn.addEventListener('click',async()=>{
+        try{
+          await postAdmin({action:btn.dataset.act,reference:ref});
+          await loadAdminDashboard();
+        }catch(err){alert(err.message);}
+      });
+    });
+    ordList.appendChild(row);
+  });
+}
+
+$('adminLoginForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const msg=$('adminLoginMsg');
+  msg.textContent='';
+  adminCreds={
+    email:$('adminEmail').value.trim(),
+    passkey:$('adminPasskey').value.trim()
+  };
+  try{
+    await loadAdminDashboard();
+    $('adminLoginForm').classList.add('hidden');
+    $('adminDashboard').classList.remove('hidden');
+  }catch(err){
+    msg.textContent=err.message;
+    adminCreds=null;
+  }
+});
+
+$('adminRefreshBtn').addEventListener('click',loadAdminDashboard);
+$('adminLogoutBtn').addEventListener('click',()=>{
+  adminCreds=null;
+  $('adminPasskey').value='';
+  $('adminDashboard').classList.add('hidden');
+  $('adminLoginForm').classList.remove('hidden');
+});
+
+window.addEventListener('storage',e=>{if(e.key===EVENTS_KEY||e.key===null)loadEvents()});
+window.addEventListener('pageshow',loadEvents);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadEvents()});
+$('year').textContent=new Date().getFullYear();
+populateCountries();
+loadEvents();
+</script></body></html>
